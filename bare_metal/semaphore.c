@@ -23,14 +23,17 @@ bool semaphore_give( semaphore_t* sem )
     }
 
     __disable_irq();
+    // entering critical seciton
     
     if ( sem->count < sem->max_count )
     {
         sem->count++;
         __enable_irq();
+        // exit critical seciton
         return true;
     }
     __enable_irq();
+    // exit critical seciton
     return false;
 }
 
@@ -42,14 +45,17 @@ bool semaphore_take( semaphore_t* sem )
     }
 
     __disable_irq();
+    // entering critical seciton
 
     if ( (sem->count) > 0 )
     {
         sem->count--;
         __enable_irq();
+        // exit critical seciton
         return true;
     }
     __enable_irq();
+    // exit critical seciton
     return false;
 }
 
